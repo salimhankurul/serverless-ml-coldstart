@@ -1,6 +1,7 @@
 .venv/
 build/
 models/*/model.onnx
+!models/m1_gbt/model.onnx
 __pycache__/
 *.pyc
 .DS_Store

@@ -17,16 +17,22 @@ ZIP="build/${MODEL}-${ARCH}/${MODEL}-${ARCH}.zip"
 KEY="packages/$(shasum -a 256 "$ZIP" | cut -c1-16)/${MODEL}-${ARCH}.zip"
 
 # Artifact bucket (private, encrypted, tagged). Removed by scripts/cleanup.sh.
+# Several deploys may run in parallel: tolerate "bucket already created by us".
 if ! aws s3api head-bucket --bucket "$ARTIFACT_BUCKET" >/dev/null 2>&1; then
-  aws s3api create-bucket --bucket "$ARTIFACT_BUCKET" \
-    --create-bucket-configuration LocationConstraint="$AWS_REGION" >/dev/null
+  if aws s3api create-bucket --bucket "$ARTIFACT_BUCKET" \
+      --create-bucket-configuration LocationConstraint="$AWS_REGION" >/dev/null 2>&1; then
+    echo "created bucket $ARTIFACT_BUCKET"
+  fi
+  aws s3api head-bucket --bucket "$ARTIFACT_BUCKET"
   aws s3api put-public-access-block --bucket "$ARTIFACT_BUCKET" --public-access-block-configuration \
     BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
   aws s3api put-bucket-tagging --bucket "$ARTIFACT_BUCKET" \
     --tagging "TagSet=[{Key=$PROJECT_TAG_KEY,Value=$PROJECT_TAG_VALUE}]"
-  echo "created bucket $ARTIFACT_BUCKET"
 fi
-aws s3 cp --only-show-errors "$ZIP" "s3://$ARTIFACT_BUCKET/$KEY"
+# The key contains the package hash, so an existing object is the same package.
+if ! aws s3api head-object --bucket "$ARTIFACT_BUCKET" --key "$KEY" >/dev/null 2>&1; then
+  aws s3 cp --only-show-errors "$ZIP" "s3://$ARTIFACT_BUCKET/$KEY"
+fi
 
 aws cloudformation deploy \
   --stack-name "$STACK_NAME" \

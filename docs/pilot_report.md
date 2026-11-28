@@ -47,4 +47,4 @@ The amount actually invoiced can be read in the AWS Billing console 24–48 h af
 
 ## Clean-up
 
-The stack (function, IAM role, log group), the artifact bucket and the stack-managed log group were deleted with `scripts/cleanup.sh`. Its verification found no project resources left. A full inventory of the account taken after clean-up is identical to the inventory taken before the pilot.
+The stack (function, IAM role, log group), the artifact bucket and the stack-managed log group were deleted with `scripts/cleanup.sh`. Its verification found no project resources left. The account's S3 buckets and IAM roles after clean-up were identical to those before the pilot. *Correction (29 November 2026):* the Lambda, CloudFormation, ECR and log-group sections of that inventory were not captured because of a shell quoting error; those resource types were covered only by the name/tag verification of `scripts/cleanup.sh` (deviation log #17).

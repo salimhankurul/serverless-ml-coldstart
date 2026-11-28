@@ -1,0 +1,11 @@
+# Local tooling (driver, analysis, building M1). Not packaged into Lambda.
+# The M1 ONNX bytes depend on scikit-learn/skl2onnx versions; these produced
+# SHA-256 c48800e99a129c7e84a3962ff4224cf628abd74d2efba29caf52a4538837279b.
+boto3==1.44.5
+numpy==2.4.6
+scikit-learn==1.9.1
+skl2onnx==1.20.0
+onnx==1.23.2
+onnxruntime==1.32.0
+tokenizers==0.23.3
+matplotlib==3.11.2

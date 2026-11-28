@@ -1,0 +1,49 @@
+{
+ "seed": 20261129,
+ "n_boot": 10000,
+ "warm_p95_limit_ms": 200.0,
+ "variants": {
+  "primary (p50 <= 2,000 ms, c = 1 %)": [
+   "p50",
+   2000.0,
+   0.01,
+   null
+  ],
+  "c = 10 %": [
+   "p50",
+   2000.0,
+   0.1,
+   null
+  ],
+  "cold limit 1,000 ms": [
+   "p50",
+   1000.0,
+   0.01,
+   null
+  ],
+  "cold limit 5,000 ms": [
+   "p50",
+   5000.0,
+   0.01,
+   null
+  ],
+  "cold p95 <= 2,000 ms (not registered)": [
+   "p95",
+   2000.0,
+   0.01,
+   null
+  ],
+  "x86_64 only, p50 (exploratory)": [
+   "p50",
+   2000.0,
+   0.01,
+   "x86"
+  ],
+  "x86_64 only, cold p95 (exploratory)": [
+   "p95",
+   2000.0,
+   0.01,
+   "x86"
+  ]
+ }
+}

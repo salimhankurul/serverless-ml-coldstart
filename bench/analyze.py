@@ -38,11 +38,18 @@ def parse_report(line):
     return out
 
 
-def boot_ci_median(x, rng):
+def boot_ci(x, rng, q=50):
+    """95 % percentile-bootstrap CI of the q-th percentile (linear interpolation)."""
     x = np.asarray(x)
     idx = rng.integers(0, len(x), size=(N_BOOT, len(x)))
-    meds = np.median(x[idx], axis=1)
-    return float(np.percentile(meds, 2.5)), float(np.percentile(meds, 97.5))
+    stats = np.percentile(x[idx], q, axis=1)
+    return float(np.percentile(stats, 2.5)), float(np.percentile(stats, 97.5))
+
+
+def labels(config_id):
+    """m3-x86-zip-512 -> model m3, x86_64, zip, 512."""
+    model, arch, pack, _mem = config_id.split("-")
+    return model, pack
 
 
 def main():
@@ -94,17 +101,25 @@ def main():
     for r in rows:
         by_cfg[r["config_id"]].append(r)
 
+    order = {"m1": 1, "m2": 2, "m3": 3}
     summaries = []
-    for cfg, rs in by_cfg.items():
+    for cfg in sorted(by_cfg, key=lambda c: (order.get(c.split("-")[0], 9), c.split("-")[2],
+                                             c.split("-")[1], int(c.split("-")[3]))):
+        rs = by_cfg[cfg]
         cold = [r for r in rs if r["phase"] == "cold"]
         warm = [r for r in rs if r["phase"] == "warm"]
         cold_ms = np.array([r["cold_start_ms"] for r in cold])
         warm_ms = np.array([r["duration_ms"] for r in warm])
-        lo, hi = boot_ci_median(cold_ms, rng)
+        lo, hi = boot_ci(cold_ms, rng, 50)
+        p95_lo, p95_hi = boot_ci(cold_ms, rng, 95)
+        w95_lo, w95_hi = boot_ci(warm_ms, rng, 95)
+        model, pack = labels(cfg)
         cold_cost = float(np.mean([r["cost_usd"] for r in cold]))
         warm_cost = float(np.mean([r["cost_usd"] for r in warm]))
         s = {
             "config_id": cfg,
+            "model": model,
+            "packaging": pack,
             "architecture": rs[0]["architecture"],
             "memory_mb": int(rs[0]["memory_mb"]),
             "n_cold": len(cold),
@@ -114,12 +129,16 @@ def main():
             "cold_p50_ms": float(np.median(cold_ms)),
             "cold_p50_ci95_lo": lo, "cold_p50_ci95_hi": hi,
             "cold_p95_ms": float(np.percentile(cold_ms, 95)),
+            "cold_p95_ci95_lo": p95_lo, "cold_p95_ci95_hi": p95_hi,
             "init_p50_ms": float(np.median([r["init_ms"] for r in cold])),
             "cold_client_p50_ms": float(np.median([r["client_ms"] for r in cold])),
             "warm_p50_ms": float(np.median(warm_ms)),
             "warm_p95_ms": float(np.percentile(warm_ms, 95)),
+            "warm_p95_ci95_lo": w95_lo, "warm_p95_ci95_hi": w95_hi,
             "warm_p99_ms": float(np.percentile(warm_ms, 99)),
             "max_memory_used_mb_max": max(r["max_memory_used_mb"] for r in rs if r["max_memory_used_mb"]),
+            "run_ids": " ".join(sorted({r["run_id"] for r in rs})),
+            "first_utc": min(r["utc"] for r in rs), "last_utc": max(r["utc"] for r in rs),
             "billed_includes_init_share": float(np.mean([r["billed_includes_init"] for r in cold])),
             "mean_cost_cold_usd": cold_cost,
             "mean_cost_warm_usd": warm_cost,

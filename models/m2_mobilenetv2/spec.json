@@ -1,0 +1,7 @@
+{
+ "model_id": "m2_mobilenetv2",
+ "kind": "image",
+ "input_name": "input",
+ "shape": [1, 3, 224, 224],
+ "seed": 20261118
+}
