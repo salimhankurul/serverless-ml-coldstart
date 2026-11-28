@@ -34,8 +34,8 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def config_id(model, arch, mem):
-    return f"{model.split('_')[0]}-{'x86' if arch == 'x86_64' else 'arm'}-zip-{mem}"
+def config_id(model, arch, pack, mem):
+    return f"{model.split('_')[0]}-{'x86' if arch == 'x86_64' else 'arm'}-{pack}-{mem}"
 
 
 def log(msg):
@@ -75,23 +75,23 @@ def export_reports(logs, group, start_ms, expected, out_path, timeout_s=180):
 def worker(wid, q, args, sched_path, logs_client, cf_client):
     while True:
         try:
-            order, model, arch, mem = q.get_nowait()
+            order, model, arch, pack, mem = q.get_nowait()
         except queue.Empty:
             return
-        cid = config_id(model, arch, mem)
+        cid = config_id(model, arch, pack, mem)
         fn = f"{PREFIX}-{cid}"
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         raw = args.out_dir / f"{cid}_{stamp}.jsonl"
         cw = args.out_dir / f"{cid}_{stamp}_cloudwatch_REPORT.txt"
         oplog = args.log_dir / f"{cid}_{stamp}.log"
         row = {"session": args.session, "order": order, "worker": wid, "config_id": cid,
-               "model": model, "architecture": arch, "memory_mb": mem,
+               "model": model, "architecture": arch, "packaging": pack, "memory_mb": mem,
                "deploy_start_utc": now(), "run_start_utc": "", "run_end_utc": "",
                "raw_file": raw.name, "driver_records": "", "cloudwatch_reports": "",
                "cloudwatch_match": "", "status": ""}
         log(f"w{wid} #{order} {cid}: deploy")
         status = "ok"
-        if run(["scripts/deploy.sh", model, arch, str(mem)], oplog) != 0:
+        if run(["scripts/deploy.sh", model, arch, str(mem), pack], oplog) != 0:
             status = "deploy_failed"
         else:
             row["run_start_utc"] = now()
@@ -134,6 +134,7 @@ def main():
     ap.add_argument("--models", nargs="+", required=True)
     ap.add_argument("--archs", nargs="+", default=["x86_64", "arm64"])
     ap.add_argument("--mems", nargs="+", type=int, default=[512, 1024, 1769, 3008, 10240])
+    ap.add_argument("--packagings", nargs="+", default=["zip"], choices=["zip", "img"])
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--cold", type=int, default=30)
@@ -147,17 +148,18 @@ def main():
     args.out_dir.mkdir(parents=True, exist_ok=True)
     args.log_dir.mkdir(parents=True, exist_ok=True)
 
-    configs = [(m, a, mem) for m in args.models for a in args.archs for mem in args.mems]
+    configs = [(m, a, p, mem) for m in args.models for a in args.archs
+               for p in args.packagings for mem in args.mems]
     random.Random(args.seed).shuffle(configs)
     q = queue.Queue()
-    for i, (m, a, mem) in enumerate(configs, 1):
-        q.put((i, m, a, mem))
+    for i, (m, a, p, mem) in enumerate(configs, 1):
+        q.put((i, m, a, p, mem))
     log(f"session {args.session}: {len(configs)} configurations, seed {args.seed}, "
         f"order: {', '.join(config_id(*c) for c in configs)}")
 
     session = boto3.Session(profile_name=args.profile, region_name=args.region)
     logs_client, cf_client = session.client("logs"), session.client("cloudformation")
-    sched_path = args.out_dir / "schedule.csv"
+    sched_path = args.out_dir / f"schedule_{args.session}.csv"
     threads = [threading.Thread(target=worker, args=(w + 1, q, args, sched_path, logs_client, cf_client))
                for w in range(args.workers)]
     for t in threads:

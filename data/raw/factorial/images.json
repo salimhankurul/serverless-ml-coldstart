@@ -1,0 +1,38 @@
+{
+ "m1-arm64": {
+  "repository": "citf7001-coldstart",
+  "digest": "sha256:4c4baaf68fdab19754a76c7b95b9780b3cf93b7e2e5ddc45ead1151e4405f467",
+  "compressed_bytes": 234795432,
+  "base": "public.ecr.aws/lambda/python@sha256:6a85625dcd11cf36782ae736d8ebb86289d730e824320c09429c40edf27cd09e"
+ },
+ "m1-x86_64": {
+  "repository": "citf7001-coldstart",
+  "digest": "sha256:a1d29cc323b87837ac22a955b4b9758a9b7cff2de53605ad2dcfd87e46d51914",
+  "compressed_bytes": 243890873,
+  "base": "public.ecr.aws/lambda/python@sha256:553b38b6a4155d6d111320f8b2494405d3e622f63cee95c063051b02c4eeeb52"
+ },
+ "m2-arm64": {
+  "repository": "citf7001-coldstart",
+  "digest": "sha256:af990f75bbbf2488e69c24ce5b98a9ef161fbea0e70a20eef4ea3abdab742277",
+  "compressed_bytes": 248548665,
+  "base": "public.ecr.aws/lambda/python@sha256:6a85625dcd11cf36782ae736d8ebb86289d730e824320c09429c40edf27cd09e"
+ },
+ "m2-x86_64": {
+  "repository": "citf7001-coldstart",
+  "digest": "sha256:b0431613d59bbad96f20e918e289d30ae72f8aef6577c979141d6e807e52dd93",
+  "compressed_bytes": 257651961,
+  "base": "public.ecr.aws/lambda/python@sha256:553b38b6a4155d6d111320f8b2494405d3e622f63cee95c063051b02c4eeeb52"
+ },
+ "m3-arm64": {
+  "repository": "citf7001-coldstart",
+  "digest": "sha256:ea1aa82ece9e78e4044a3268e778bb46fb1fa9c2a3f3e24e4559b66fdbc805d8",
+  "compressed_bytes": 304651302,
+  "base": "public.ecr.aws/lambda/python@sha256:6a85625dcd11cf36782ae736d8ebb86289d730e824320c09429c40edf27cd09e"
+ },
+ "m3-x86_64": {
+  "repository": "citf7001-coldstart",
+  "digest": "sha256:d8434412cd4d8f1a8cc28f76298fb6633efe4f626df6bde2121fbe7518ab4eb8",
+  "compressed_bytes": 313545379,
+  "base": "public.ecr.aws/lambda/python@sha256:553b38b6a4155d6d111320f8b2494405d3e622f63cee95c063051b02c4eeeb52"
+ }
+}

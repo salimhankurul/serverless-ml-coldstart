@@ -1,5 +1,13 @@
 variant,model,config_id,share_selected,selected_on_full_sample
-c = 10 %,m1,m1-arm-zip-512,1.0,True
+c = 10 %,m1,m1-arm-img-512,1.0,True
+c = 10 %,m1,m1-arm-img-1024,0.0,False
+c = 10 %,m1,m1-arm-img-1769,0.0,False
+c = 10 %,m1,m1-arm-img-3008,0.0,False
+c = 10 %,m1,m1-x86-img-512,0.0,False
+c = 10 %,m1,m1-x86-img-1024,0.0,False
+c = 10 %,m1,m1-x86-img-1769,0.0,False
+c = 10 %,m1,m1-x86-img-3008,0.0,False
+c = 10 %,m1,m1-arm-zip-512,0.0,False
 c = 10 %,m1,m1-arm-zip-1024,0.0,False
 c = 10 %,m1,m1-arm-zip-1769,0.0,False
 c = 10 %,m1,m1-arm-zip-3008,0.0,False
@@ -8,7 +16,15 @@ c = 10 %,m1,m1-x86-zip-1024,0.0,False
 c = 10 %,m1,m1-x86-zip-1769,0.0,False
 c = 10 %,m1,m1-x86-zip-3008,0.0,False
 c = 10 %,m1,(none meets T),0.0,False
-"cold limit 1,000 ms",m1,m1-arm-zip-512,1.0,True
+"cold limit 1,000 ms",m1,m1-arm-img-512,1.0,True
+"cold limit 1,000 ms",m1,m1-arm-img-1024,0.0,False
+"cold limit 1,000 ms",m1,m1-arm-img-1769,0.0,False
+"cold limit 1,000 ms",m1,m1-arm-img-3008,0.0,False
+"cold limit 1,000 ms",m1,m1-x86-img-512,0.0,False
+"cold limit 1,000 ms",m1,m1-x86-img-1024,0.0,False
+"cold limit 1,000 ms",m1,m1-x86-img-1769,0.0,False
+"cold limit 1,000 ms",m1,m1-x86-img-3008,0.0,False
+"cold limit 1,000 ms",m1,m1-arm-zip-512,0.0,False
 "cold limit 1,000 ms",m1,m1-arm-zip-1024,0.0,False
 "cold limit 1,000 ms",m1,m1-arm-zip-1769,0.0,False
 "cold limit 1,000 ms",m1,m1-arm-zip-3008,0.0,False
@@ -17,7 +33,15 @@ c = 10 %,m1,(none meets T),0.0,False
 "cold limit 1,000 ms",m1,m1-x86-zip-1769,0.0,False
 "cold limit 1,000 ms",m1,m1-x86-zip-3008,0.0,False
 "cold limit 1,000 ms",m1,(none meets T),0.0,False
-"cold limit 5,000 ms",m1,m1-arm-zip-512,1.0,True
+"cold limit 5,000 ms",m1,m1-arm-img-512,1.0,True
+"cold limit 5,000 ms",m1,m1-arm-img-1024,0.0,False
+"cold limit 5,000 ms",m1,m1-arm-img-1769,0.0,False
+"cold limit 5,000 ms",m1,m1-arm-img-3008,0.0,False
+"cold limit 5,000 ms",m1,m1-x86-img-512,0.0,False
+"cold limit 5,000 ms",m1,m1-x86-img-1024,0.0,False
+"cold limit 5,000 ms",m1,m1-x86-img-1769,0.0,False
+"cold limit 5,000 ms",m1,m1-x86-img-3008,0.0,False
+"cold limit 5,000 ms",m1,m1-arm-zip-512,0.0,False
 "cold limit 5,000 ms",m1,m1-arm-zip-1024,0.0,False
 "cold limit 5,000 ms",m1,m1-arm-zip-1769,0.0,False
 "cold limit 5,000 ms",m1,m1-arm-zip-3008,0.0,False
@@ -26,7 +50,15 @@ c = 10 %,m1,(none meets T),0.0,False
 "cold limit 5,000 ms",m1,m1-x86-zip-1769,0.0,False
 "cold limit 5,000 ms",m1,m1-x86-zip-3008,0.0,False
 "cold limit 5,000 ms",m1,(none meets T),0.0,False
-"cold p95 <= 2,000 ms (not registered)",m1,m1-arm-zip-512,1.0,True
+"cold p95 <= 2,000 ms (not registered)",m1,m1-arm-img-512,1.0,True
+"cold p95 <= 2,000 ms (not registered)",m1,m1-arm-img-1024,0.0,False
+"cold p95 <= 2,000 ms (not registered)",m1,m1-arm-img-1769,0.0,False
+"cold p95 <= 2,000 ms (not registered)",m1,m1-arm-img-3008,0.0,False
+"cold p95 <= 2,000 ms (not registered)",m1,m1-x86-img-512,0.0,False
+"cold p95 <= 2,000 ms (not registered)",m1,m1-x86-img-1024,0.0,False
+"cold p95 <= 2,000 ms (not registered)",m1,m1-x86-img-1769,0.0,False
+"cold p95 <= 2,000 ms (not registered)",m1,m1-x86-img-3008,0.0,False
+"cold p95 <= 2,000 ms (not registered)",m1,m1-arm-zip-512,0.0,False
 "cold p95 <= 2,000 ms (not registered)",m1,m1-arm-zip-1024,0.0,False
 "cold p95 <= 2,000 ms (not registered)",m1,m1-arm-zip-1769,0.0,False
 "cold p95 <= 2,000 ms (not registered)",m1,m1-arm-zip-3008,0.0,False
@@ -35,7 +67,15 @@ c = 10 %,m1,(none meets T),0.0,False
 "cold p95 <= 2,000 ms (not registered)",m1,m1-x86-zip-1769,0.0,False
 "cold p95 <= 2,000 ms (not registered)",m1,m1-x86-zip-3008,0.0,False
 "cold p95 <= 2,000 ms (not registered)",m1,(none meets T),0.0,False
-"primary (p50 <= 2,000 ms, c = 1 %)",m1,m1-arm-zip-512,1.0,True
+"primary (p50 <= 2,000 ms, c = 1 %)",m1,m1-arm-img-512,1.0,True
+"primary (p50 <= 2,000 ms, c = 1 %)",m1,m1-arm-img-1024,0.0,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m1,m1-arm-img-1769,0.0,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m1,m1-arm-img-3008,0.0,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m1,m1-x86-img-512,0.0,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m1,m1-x86-img-1024,0.0,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m1,m1-x86-img-1769,0.0,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m1,m1-x86-img-3008,0.0,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m1,m1-arm-zip-512,0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m1,m1-arm-zip-1024,0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m1,m1-arm-zip-1769,0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m1,m1-arm-zip-3008,0.0,False
@@ -44,17 +84,43 @@ c = 10 %,m1,(none meets T),0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m1,m1-x86-zip-1769,0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m1,m1-x86-zip-3008,0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m1,(none meets T),0.0,False
-"x86_64 only, cold p95 (exploratory)",m1,m1-x86-zip-512,1.0,True
+"x86_64 only, cold p95 (exploratory)",m1,m1-x86-img-512,1.0,True
+"x86_64 only, cold p95 (exploratory)",m1,m1-x86-img-1024,0.0,False
+"x86_64 only, cold p95 (exploratory)",m1,m1-x86-img-1769,0.0,False
+"x86_64 only, cold p95 (exploratory)",m1,m1-x86-img-3008,0.0,False
+"x86_64 only, cold p95 (exploratory)",m1,m1-x86-zip-512,0.0,False
 "x86_64 only, cold p95 (exploratory)",m1,m1-x86-zip-1024,0.0,False
 "x86_64 only, cold p95 (exploratory)",m1,m1-x86-zip-1769,0.0,False
 "x86_64 only, cold p95 (exploratory)",m1,m1-x86-zip-3008,0.0,False
 "x86_64 only, cold p95 (exploratory)",m1,(none meets T),0.0,False
-"x86_64 only, p50 (exploratory)",m1,m1-x86-zip-512,1.0,True
+"x86_64 only, p50 (exploratory)",m1,m1-x86-img-512,1.0,True
+"x86_64 only, p50 (exploratory)",m1,m1-x86-img-1024,0.0,False
+"x86_64 only, p50 (exploratory)",m1,m1-x86-img-1769,0.0,False
+"x86_64 only, p50 (exploratory)",m1,m1-x86-img-3008,0.0,False
+"x86_64 only, p50 (exploratory)",m1,m1-x86-zip-512,0.0,False
 "x86_64 only, p50 (exploratory)",m1,m1-x86-zip-1024,0.0,False
 "x86_64 only, p50 (exploratory)",m1,m1-x86-zip-1769,0.0,False
 "x86_64 only, p50 (exploratory)",m1,m1-x86-zip-3008,0.0,False
 "x86_64 only, p50 (exploratory)",m1,(none meets T),0.0,False
-c = 10 %,m2,m2-arm-zip-512,1.0,True
+"x86_64 zip only, cold p95 (exploratory)",m1,m1-x86-zip-512,1.0,True
+"x86_64 zip only, cold p95 (exploratory)",m1,m1-x86-zip-1024,0.0,False
+"x86_64 zip only, cold p95 (exploratory)",m1,m1-x86-zip-1769,0.0,False
+"x86_64 zip only, cold p95 (exploratory)",m1,m1-x86-zip-3008,0.0,False
+"x86_64 zip only, cold p95 (exploratory)",m1,(none meets T),0.0,False
+"x86_64 zip only, p50 (exploratory)",m1,m1-x86-zip-512,1.0,True
+"x86_64 zip only, p50 (exploratory)",m1,m1-x86-zip-1024,0.0,False
+"x86_64 zip only, p50 (exploratory)",m1,m1-x86-zip-1769,0.0,False
+"x86_64 zip only, p50 (exploratory)",m1,m1-x86-zip-3008,0.0,False
+"x86_64 zip only, p50 (exploratory)",m1,(none meets T),0.0,False
+c = 10 %,m2,m2-arm-img-512,1.0,True
+c = 10 %,m2,m2-arm-img-1024,0.0,False
+c = 10 %,m2,m2-arm-img-1769,0.0,False
+c = 10 %,m2,m2-arm-img-3008,0.0,False
+c = 10 %,m2,m2-x86-img-512,0.0,False
+c = 10 %,m2,m2-x86-img-1024,0.0,False
+c = 10 %,m2,m2-x86-img-1769,0.0,False
+c = 10 %,m2,m2-x86-img-3008,0.0,False
+c = 10 %,m2,m2-arm-zip-512,0.0,False
 c = 10 %,m2,m2-arm-zip-1024,0.0,False
 c = 10 %,m2,m2-arm-zip-1769,0.0,False
 c = 10 %,m2,m2-arm-zip-3008,0.0,False
@@ -63,7 +129,15 @@ c = 10 %,m2,m2-x86-zip-1024,0.0,False
 c = 10 %,m2,m2-x86-zip-1769,0.0,False
 c = 10 %,m2,m2-x86-zip-3008,0.0,False
 c = 10 %,m2,(none meets T),0.0,False
-"cold limit 1,000 ms",m2,m2-arm-zip-512,1.0,True
+"cold limit 1,000 ms",m2,m2-arm-img-512,0.8086,True
+"cold limit 1,000 ms",m2,m2-arm-zip-512,0.1366,False
+"cold limit 1,000 ms",m2,m2-x86-img-1024,0.0369,False
+"cold limit 1,000 ms",m2,m2-x86-img-1769,0.0103,False
+"cold limit 1,000 ms",m2,m2-arm-img-1024,0.0076,False
+"cold limit 1,000 ms",m2,m2-arm-img-1769,0.0,False
+"cold limit 1,000 ms",m2,m2-arm-img-3008,0.0,False
+"cold limit 1,000 ms",m2,m2-x86-img-512,0.0,False
+"cold limit 1,000 ms",m2,m2-x86-img-3008,0.0,False
 "cold limit 1,000 ms",m2,m2-arm-zip-1024,0.0,False
 "cold limit 1,000 ms",m2,m2-arm-zip-1769,0.0,False
 "cold limit 1,000 ms",m2,m2-arm-zip-3008,0.0,False
@@ -72,7 +146,15 @@ c = 10 %,m2,(none meets T),0.0,False
 "cold limit 1,000 ms",m2,m2-x86-zip-1769,0.0,False
 "cold limit 1,000 ms",m2,m2-x86-zip-3008,0.0,False
 "cold limit 1,000 ms",m2,(none meets T),0.0,False
-"cold limit 5,000 ms",m2,m2-arm-zip-512,1.0,True
+"cold limit 5,000 ms",m2,m2-arm-img-512,0.8086,True
+"cold limit 5,000 ms",m2,m2-arm-zip-512,0.1366,False
+"cold limit 5,000 ms",m2,m2-x86-img-1024,0.0369,False
+"cold limit 5,000 ms",m2,m2-x86-img-1769,0.0103,False
+"cold limit 5,000 ms",m2,m2-arm-img-1024,0.0076,False
+"cold limit 5,000 ms",m2,m2-arm-img-1769,0.0,False
+"cold limit 5,000 ms",m2,m2-arm-img-3008,0.0,False
+"cold limit 5,000 ms",m2,m2-x86-img-512,0.0,False
+"cold limit 5,000 ms",m2,m2-x86-img-3008,0.0,False
 "cold limit 5,000 ms",m2,m2-arm-zip-1024,0.0,False
 "cold limit 5,000 ms",m2,m2-arm-zip-1769,0.0,False
 "cold limit 5,000 ms",m2,m2-arm-zip-3008,0.0,False
@@ -81,7 +163,15 @@ c = 10 %,m2,(none meets T),0.0,False
 "cold limit 5,000 ms",m2,m2-x86-zip-1769,0.0,False
 "cold limit 5,000 ms",m2,m2-x86-zip-3008,0.0,False
 "cold limit 5,000 ms",m2,(none meets T),0.0,False
-"cold p95 <= 2,000 ms (not registered)",m2,m2-arm-zip-512,1.0,True
+"cold p95 <= 2,000 ms (not registered)",m2,m2-arm-img-512,0.8086,True
+"cold p95 <= 2,000 ms (not registered)",m2,m2-arm-zip-512,0.1366,False
+"cold p95 <= 2,000 ms (not registered)",m2,m2-x86-img-1024,0.0369,False
+"cold p95 <= 2,000 ms (not registered)",m2,m2-x86-img-1769,0.0103,False
+"cold p95 <= 2,000 ms (not registered)",m2,m2-arm-img-1024,0.0076,False
+"cold p95 <= 2,000 ms (not registered)",m2,m2-arm-img-1769,0.0,False
+"cold p95 <= 2,000 ms (not registered)",m2,m2-arm-img-3008,0.0,False
+"cold p95 <= 2,000 ms (not registered)",m2,m2-x86-img-512,0.0,False
+"cold p95 <= 2,000 ms (not registered)",m2,m2-x86-img-3008,0.0,False
 "cold p95 <= 2,000 ms (not registered)",m2,m2-arm-zip-1024,0.0,False
 "cold p95 <= 2,000 ms (not registered)",m2,m2-arm-zip-1769,0.0,False
 "cold p95 <= 2,000 ms (not registered)",m2,m2-arm-zip-3008,0.0,False
@@ -90,7 +180,15 @@ c = 10 %,m2,(none meets T),0.0,False
 "cold p95 <= 2,000 ms (not registered)",m2,m2-x86-zip-1769,0.0,False
 "cold p95 <= 2,000 ms (not registered)",m2,m2-x86-zip-3008,0.0,False
 "cold p95 <= 2,000 ms (not registered)",m2,(none meets T),0.0,False
-"primary (p50 <= 2,000 ms, c = 1 %)",m2,m2-arm-zip-512,1.0,True
+"primary (p50 <= 2,000 ms, c = 1 %)",m2,m2-arm-img-512,0.8086,True
+"primary (p50 <= 2,000 ms, c = 1 %)",m2,m2-arm-zip-512,0.1366,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m2,m2-x86-img-1024,0.0369,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m2,m2-x86-img-1769,0.0103,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m2,m2-arm-img-1024,0.0076,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m2,m2-arm-img-1769,0.0,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m2,m2-arm-img-3008,0.0,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m2,m2-x86-img-512,0.0,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m2,m2-x86-img-3008,0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m2,m2-arm-zip-1024,0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m2,m2-arm-zip-1769,0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m2,m2-arm-zip-3008,0.0,False
@@ -99,17 +197,43 @@ c = 10 %,m2,(none meets T),0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m2,m2-x86-zip-1769,0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m2,m2-x86-zip-3008,0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m2,(none meets T),0.0,False
-"x86_64 only, cold p95 (exploratory)",m2,m2-x86-zip-1024,0.9854,True
-"x86_64 only, cold p95 (exploratory)",m2,m2-x86-zip-512,0.0146,False
+"x86_64 only, cold p95 (exploratory)",m2,m2-x86-img-1769,0.738,True
+"x86_64 only, cold p95 (exploratory)",m2,m2-x86-img-1024,0.262,False
+"x86_64 only, cold p95 (exploratory)",m2,m2-x86-img-512,0.0,False
+"x86_64 only, cold p95 (exploratory)",m2,m2-x86-img-3008,0.0,False
+"x86_64 only, cold p95 (exploratory)",m2,m2-x86-zip-512,0.0,False
+"x86_64 only, cold p95 (exploratory)",m2,m2-x86-zip-1024,0.0,False
 "x86_64 only, cold p95 (exploratory)",m2,m2-x86-zip-1769,0.0,False
 "x86_64 only, cold p95 (exploratory)",m2,m2-x86-zip-3008,0.0,False
 "x86_64 only, cold p95 (exploratory)",m2,(none meets T),0.0,False
-"x86_64 only, p50 (exploratory)",m2,m2-x86-zip-1024,0.9854,True
-"x86_64 only, p50 (exploratory)",m2,m2-x86-zip-512,0.0146,False
+"x86_64 only, p50 (exploratory)",m2,m2-x86-img-1769,0.738,True
+"x86_64 only, p50 (exploratory)",m2,m2-x86-img-1024,0.262,False
+"x86_64 only, p50 (exploratory)",m2,m2-x86-img-512,0.0,False
+"x86_64 only, p50 (exploratory)",m2,m2-x86-img-3008,0.0,False
+"x86_64 only, p50 (exploratory)",m2,m2-x86-zip-512,0.0,False
+"x86_64 only, p50 (exploratory)",m2,m2-x86-zip-1024,0.0,False
 "x86_64 only, p50 (exploratory)",m2,m2-x86-zip-1769,0.0,False
 "x86_64 only, p50 (exploratory)",m2,m2-x86-zip-3008,0.0,False
 "x86_64 only, p50 (exploratory)",m2,(none meets T),0.0,False
-c = 10 %,m3,m3-arm-zip-512,1.0,True
+"x86_64 zip only, cold p95 (exploratory)",m2,m2-x86-zip-1024,0.9973,True
+"x86_64 zip only, cold p95 (exploratory)",m2,m2-x86-zip-512,0.0027,False
+"x86_64 zip only, cold p95 (exploratory)",m2,m2-x86-zip-1769,0.0,False
+"x86_64 zip only, cold p95 (exploratory)",m2,m2-x86-zip-3008,0.0,False
+"x86_64 zip only, cold p95 (exploratory)",m2,(none meets T),0.0,False
+"x86_64 zip only, p50 (exploratory)",m2,m2-x86-zip-1024,0.9973,True
+"x86_64 zip only, p50 (exploratory)",m2,m2-x86-zip-512,0.0027,False
+"x86_64 zip only, p50 (exploratory)",m2,m2-x86-zip-1769,0.0,False
+"x86_64 zip only, p50 (exploratory)",m2,m2-x86-zip-3008,0.0,False
+"x86_64 zip only, p50 (exploratory)",m2,(none meets T),0.0,False
+c = 10 %,m3,m3-arm-img-512,1.0,True
+c = 10 %,m3,m3-arm-img-1024,0.0,False
+c = 10 %,m3,m3-arm-img-1769,0.0,False
+c = 10 %,m3,m3-arm-img-3008,0.0,False
+c = 10 %,m3,m3-x86-img-512,0.0,False
+c = 10 %,m3,m3-x86-img-1024,0.0,False
+c = 10 %,m3,m3-x86-img-1769,0.0,False
+c = 10 %,m3,m3-x86-img-3008,0.0,False
+c = 10 %,m3,m3-arm-zip-512,0.0,False
 c = 10 %,m3,m3-arm-zip-1024,0.0,False
 c = 10 %,m3,m3-arm-zip-1769,0.0,False
 c = 10 %,m3,m3-arm-zip-3008,0.0,False
@@ -118,7 +242,14 @@ c = 10 %,m3,m3-x86-zip-1024,0.0,False
 c = 10 %,m3,m3-x86-zip-1769,0.0,False
 c = 10 %,m3,m3-x86-zip-3008,0.0,False
 c = 10 %,m3,(none meets T),0.0,False
-"cold limit 1,000 ms",m3,(none meets T),1.0,False
+"cold limit 1,000 ms",m3,m3-arm-img-512,1.0,True
+"cold limit 1,000 ms",m3,m3-arm-img-1024,0.0,False
+"cold limit 1,000 ms",m3,m3-arm-img-1769,0.0,False
+"cold limit 1,000 ms",m3,m3-arm-img-3008,0.0,False
+"cold limit 1,000 ms",m3,m3-x86-img-512,0.0,False
+"cold limit 1,000 ms",m3,m3-x86-img-1024,0.0,False
+"cold limit 1,000 ms",m3,m3-x86-img-1769,0.0,False
+"cold limit 1,000 ms",m3,m3-x86-img-3008,0.0,False
 "cold limit 1,000 ms",m3,m3-arm-zip-512,0.0,False
 "cold limit 1,000 ms",m3,m3-arm-zip-1024,0.0,False
 "cold limit 1,000 ms",m3,m3-arm-zip-1769,0.0,False
@@ -127,7 +258,16 @@ c = 10 %,m3,(none meets T),0.0,False
 "cold limit 1,000 ms",m3,m3-x86-zip-1024,0.0,False
 "cold limit 1,000 ms",m3,m3-x86-zip-1769,0.0,False
 "cold limit 1,000 ms",m3,m3-x86-zip-3008,0.0,False
-"cold limit 5,000 ms",m3,m3-arm-zip-512,1.0,True
+"cold limit 1,000 ms",m3,(none meets T),0.0,False
+"cold limit 5,000 ms",m3,m3-arm-img-512,1.0,True
+"cold limit 5,000 ms",m3,m3-arm-img-1024,0.0,False
+"cold limit 5,000 ms",m3,m3-arm-img-1769,0.0,False
+"cold limit 5,000 ms",m3,m3-arm-img-3008,0.0,False
+"cold limit 5,000 ms",m3,m3-x86-img-512,0.0,False
+"cold limit 5,000 ms",m3,m3-x86-img-1024,0.0,False
+"cold limit 5,000 ms",m3,m3-x86-img-1769,0.0,False
+"cold limit 5,000 ms",m3,m3-x86-img-3008,0.0,False
+"cold limit 5,000 ms",m3,m3-arm-zip-512,0.0,False
 "cold limit 5,000 ms",m3,m3-arm-zip-1024,0.0,False
 "cold limit 5,000 ms",m3,m3-arm-zip-1769,0.0,False
 "cold limit 5,000 ms",m3,m3-arm-zip-3008,0.0,False
@@ -136,7 +276,15 @@ c = 10 %,m3,(none meets T),0.0,False
 "cold limit 5,000 ms",m3,m3-x86-zip-1769,0.0,False
 "cold limit 5,000 ms",m3,m3-x86-zip-3008,0.0,False
 "cold limit 5,000 ms",m3,(none meets T),0.0,False
-"cold p95 <= 2,000 ms (not registered)",m3,m3-arm-zip-512,1.0,True
+"cold p95 <= 2,000 ms (not registered)",m3,m3-arm-img-512,1.0,True
+"cold p95 <= 2,000 ms (not registered)",m3,m3-arm-img-1024,0.0,False
+"cold p95 <= 2,000 ms (not registered)",m3,m3-arm-img-1769,0.0,False
+"cold p95 <= 2,000 ms (not registered)",m3,m3-arm-img-3008,0.0,False
+"cold p95 <= 2,000 ms (not registered)",m3,m3-x86-img-512,0.0,False
+"cold p95 <= 2,000 ms (not registered)",m3,m3-x86-img-1024,0.0,False
+"cold p95 <= 2,000 ms (not registered)",m3,m3-x86-img-1769,0.0,False
+"cold p95 <= 2,000 ms (not registered)",m3,m3-x86-img-3008,0.0,False
+"cold p95 <= 2,000 ms (not registered)",m3,m3-arm-zip-512,0.0,False
 "cold p95 <= 2,000 ms (not registered)",m3,m3-arm-zip-1024,0.0,False
 "cold p95 <= 2,000 ms (not registered)",m3,m3-arm-zip-1769,0.0,False
 "cold p95 <= 2,000 ms (not registered)",m3,m3-arm-zip-3008,0.0,False
@@ -145,7 +293,15 @@ c = 10 %,m3,(none meets T),0.0,False
 "cold p95 <= 2,000 ms (not registered)",m3,m3-x86-zip-1769,0.0,False
 "cold p95 <= 2,000 ms (not registered)",m3,m3-x86-zip-3008,0.0,False
 "cold p95 <= 2,000 ms (not registered)",m3,(none meets T),0.0,False
-"primary (p50 <= 2,000 ms, c = 1 %)",m3,m3-arm-zip-512,1.0,True
+"primary (p50 <= 2,000 ms, c = 1 %)",m3,m3-arm-img-512,1.0,True
+"primary (p50 <= 2,000 ms, c = 1 %)",m3,m3-arm-img-1024,0.0,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m3,m3-arm-img-1769,0.0,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m3,m3-arm-img-3008,0.0,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m3,m3-x86-img-512,0.0,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m3,m3-x86-img-1024,0.0,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m3,m3-x86-img-1769,0.0,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m3,m3-x86-img-3008,0.0,False
+"primary (p50 <= 2,000 ms, c = 1 %)",m3,m3-arm-zip-512,0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m3,m3-arm-zip-1024,0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m3,m3-arm-zip-1769,0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m3,m3-arm-zip-3008,0.0,False
@@ -154,13 +310,31 @@ c = 10 %,m3,(none meets T),0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m3,m3-x86-zip-1769,0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m3,m3-x86-zip-3008,0.0,False
 "primary (p50 <= 2,000 ms, c = 1 %)",m3,(none meets T),0.0,False
-"x86_64 only, cold p95 (exploratory)",m3,m3-x86-zip-1024,0.4777,False
-"x86_64 only, cold p95 (exploratory)",m3,m3-x86-zip-1769,0.3752,True
-"x86_64 only, cold p95 (exploratory)",m3,m3-x86-zip-3008,0.1315,False
-"x86_64 only, cold p95 (exploratory)",m3,m3-x86-zip-512,0.0156,False
+"x86_64 only, cold p95 (exploratory)",m3,m3-x86-img-1769,0.7695,True
+"x86_64 only, cold p95 (exploratory)",m3,m3-x86-img-1024,0.2305,False
+"x86_64 only, cold p95 (exploratory)",m3,m3-x86-img-512,0.0,False
+"x86_64 only, cold p95 (exploratory)",m3,m3-x86-img-3008,0.0,False
+"x86_64 only, cold p95 (exploratory)",m3,m3-x86-zip-512,0.0,False
+"x86_64 only, cold p95 (exploratory)",m3,m3-x86-zip-1024,0.0,False
+"x86_64 only, cold p95 (exploratory)",m3,m3-x86-zip-1769,0.0,False
+"x86_64 only, cold p95 (exploratory)",m3,m3-x86-zip-3008,0.0,False
 "x86_64 only, cold p95 (exploratory)",m3,(none meets T),0.0,False
-"x86_64 only, p50 (exploratory)",m3,m3-x86-zip-1024,1.0,True
+"x86_64 only, p50 (exploratory)",m3,m3-x86-img-1769,0.7695,True
+"x86_64 only, p50 (exploratory)",m3,m3-x86-img-1024,0.2305,False
+"x86_64 only, p50 (exploratory)",m3,m3-x86-img-512,0.0,False
+"x86_64 only, p50 (exploratory)",m3,m3-x86-img-3008,0.0,False
 "x86_64 only, p50 (exploratory)",m3,m3-x86-zip-512,0.0,False
+"x86_64 only, p50 (exploratory)",m3,m3-x86-zip-1024,0.0,False
 "x86_64 only, p50 (exploratory)",m3,m3-x86-zip-1769,0.0,False
 "x86_64 only, p50 (exploratory)",m3,m3-x86-zip-3008,0.0,False
 "x86_64 only, p50 (exploratory)",m3,(none meets T),0.0,False
+"x86_64 zip only, cold p95 (exploratory)",m3,m3-x86-zip-1024,0.8621,True
+"x86_64 zip only, cold p95 (exploratory)",m3,m3-x86-zip-1769,0.1342,False
+"x86_64 zip only, cold p95 (exploratory)",m3,m3-x86-zip-3008,0.0023,False
+"x86_64 zip only, cold p95 (exploratory)",m3,m3-x86-zip-512,0.0014,False
+"x86_64 zip only, cold p95 (exploratory)",m3,(none meets T),0.0,False
+"x86_64 zip only, p50 (exploratory)",m3,m3-x86-zip-1024,0.8836,True
+"x86_64 zip only, p50 (exploratory)",m3,m3-x86-zip-512,0.1164,False
+"x86_64 zip only, p50 (exploratory)",m3,m3-x86-zip-1769,0.0,False
+"x86_64 zip only, p50 (exploratory)",m3,m3-x86-zip-3008,0.0,False
+"x86_64 zip only, p50 (exploratory)",m3,(none meets T),0.0,False

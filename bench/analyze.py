@@ -63,8 +63,16 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(SEED)
 
+    # Session label per raw file from the run schedules (schedule_<session>.csv next to the logs).
+    session_of = {}
+    for sched in {Path(p).parent for p in args.raw}:
+        for sp in sorted(sched.glob("schedule_*.csv")):
+            for r in csv.DictReader(sp.open()):
+                session_of[r["raw_file"]] = r["session"]
+
     rows = []
     for path in args.raw:
+        session = session_of.get(Path(path).name, "pilot")
         for line in Path(path).read_text(encoding="utf-8").splitlines():
             rec = json.loads(line)
             rep = parse_report(rec["report_line"]) if rec.get("report_line") else {k: None for k in FIELDS}
@@ -79,7 +87,7 @@ def main():
             except json.JSONDecodeError:
                 pass
             rows.append({
-                "run_id": rec["run_id"], "config_id": rec["config_id"], "seq": rec["seq"],
+                "run_id": rec["run_id"], "session": session, "config_id": rec["config_id"], "seq": rec["seq"],
                 "phase": rec["phase"], "utc": rec["utc"], "request_id": rec["request_id"],
                 "architecture": rec["architecture"], "function_error": rec.get("function_error") or "",
                 "client_ms": rec["client_ms"], **rep,
@@ -138,6 +146,7 @@ def main():
             "warm_p99_ms": float(np.percentile(warm_ms, 99)),
             "max_memory_used_mb_max": max(r["max_memory_used_mb"] for r in rs if r["max_memory_used_mb"]),
             "run_ids": " ".join(sorted({r["run_id"] for r in rs})),
+            "sessions": " ".join(sorted({r["session"] for r in rs})),
             "first_utc": min(r["utc"] for r in rs), "last_utc": max(r["utc"] for r in rs),
             "billed_includes_init_share": float(np.mean([r["billed_includes_init"] for r in cold])),
             "mean_cost_cold_usd": cold_cost,

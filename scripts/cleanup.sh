@@ -42,6 +42,9 @@ if [ "${1:-}" != "--verify" ]; then
       --query "repositories[?starts_with(repositoryName, '${NAME_PREFIX}')].repositoryName" --output text); do
     echo "deleting ECR repository $r"; aws ecr delete-repository --repository-name "$r" --force >/dev/null
   done
+
+  # 5) Local ECR login token written by scripts/build_image.sh (a credential, not an AWS resource)
+  rm -rf build/docker-config
 fi
 
 # ---- Verification ----

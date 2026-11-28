@@ -1,0 +1,51 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  CITF7001 cold-start benchmark - one Lambda function from a container image per stack.
+  Same settings as template.yaml (zip); deleting the stack removes the function, role and log
+  group. The image repository is removed by scripts/cleanup.sh.
+
+Parameters:
+  FunctionName:
+    Type: String
+  Architecture:
+    Type: String
+    AllowedValues: [x86_64, arm64]
+  MemorySize:
+    Type: Number
+    AllowedValues: [512, 1024, 1769, 3008, 10240]
+  ImageUri:
+    Type: String
+
+Resources:
+  FunctionLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${FunctionName}
+      RetentionInDays: 1
+
+  BenchFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Ref FunctionName
+      PackageType: Image
+      ImageUri: !Ref ImageUri
+      ImageConfig:
+        Command: [handler.lambda_handler]
+      Architectures: [!Ref Architecture]
+      MemorySize: !Ref MemorySize
+      Timeout: 60
+      EphemeralStorage:
+        Size: 512
+      LoggingConfig:
+        LogFormat: Text
+        LogGroup: !Ref FunctionLogGroup
+      Environment:
+        Variables:
+          COLD_TOKEN: initial
+
+Outputs:
+  FunctionName:
+    Value: !Ref BenchFunction

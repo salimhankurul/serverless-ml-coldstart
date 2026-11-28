@@ -23,15 +23,18 @@ SEED = 20261129
 N_BOOT = 10_000
 WARM_P95_LIMIT = 200.0
 MODEL_NAMES = {"m1": "M1 gradient-boosted tree", "m2": "M2 MobileNetV2", "m3": "M3 DistilBERT int8"}
-# variant -> (cold statistic, cold limit ms, cold-start share, architecture filter)
+PACK_NAME = {"zip": "zip", "img": "container"}
+# variant -> (cold statistic, cold limit ms, cold-start share, config-id filter substring or None)
 VARIANTS = {
     "primary (p50 <= 2,000 ms, c = 1 %)": ("p50", 2000.0, 0.01, None),
     "c = 10 %": ("p50", 2000.0, 0.10, None),
     "cold limit 1,000 ms": ("p50", 1000.0, 0.01, None),
     "cold limit 5,000 ms": ("p50", 5000.0, 0.01, None),
     "cold p95 <= 2,000 ms (not registered)": ("p95", 2000.0, 0.01, None),
-    "x86_64 only, p50 (exploratory)": ("p50", 2000.0, 0.01, "x86"),
-    "x86_64 only, cold p95 (exploratory)": ("p95", 2000.0, 0.01, "x86"),
+    "x86_64 only, p50 (exploratory)": ("p50", 2000.0, 0.01, "-x86-"),
+    "x86_64 only, cold p95 (exploratory)": ("p95", 2000.0, 0.01, "-x86-"),
+    "x86_64 zip only, p50 (exploratory)": ("p50", 2000.0, 0.01, "-x86-zip-"),
+    "x86_64 zip only, cold p95 (exploratory)": ("p95", 2000.0, 0.01, "-x86-zip-"),
 }
 
 
@@ -74,7 +77,7 @@ def cost_per_1000(st, share):
 
 def select(configs, stats, variant):
     stat, limit, share, arch = VARIANTS[variant]
-    configs = [c for c in configs if arch is None or f"-{arch}-" in c]
+    configs = [c for c in configs if arch is None or arch in c]
     ok = [c for c in configs if stats[c][stat] <= limit and stats[c]["warm_p95"] <= WARM_P95_LIMIT]
     return min(ok, key=lambda c: cost_per_1000(stats[c], share)) if ok else None
 
@@ -90,7 +93,7 @@ def boot_stats(c, rng):
 
 def stability(configs, boot, variant):
     stat, limit, share, arch = VARIANTS[variant]
-    configs = [c for c in configs if arch is None or f"-{arch}-" in c]
+    configs = [c for c in configs if arch is None or arch in c]
     cost = np.vstack([1000 * ((1 - share) * boot[c]["warm_cost"] + share * boot[c]["cold_cost"])
                       for c in configs])
     ok = np.vstack([(boot[c][stat] <= limit) & (boot[c]["warm_p95"] <= WARM_P95_LIMIT) for c in configs])
@@ -116,6 +119,8 @@ def pareto(configs, stats, share=0.01):
 
 
 def plot(summ, stats, by_model, selected, stab, front, fig_path):
+    """Small multiples: one column per model, one row per packaging, shared axes.
+    The Pareto front is computed per model over both packagings; each panel draws its part."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -129,61 +134,69 @@ def plot(summ, stats, by_model, selected, stab, front, fig_path):
                          "xtick.color": ink2, "ytick.color": ink2, "text.color": ink})
     s_by = {s["config_id"]: s for s in summ}
     models = sorted(by_model)
-    fig, axes = plt.subplots(1, len(models), figsize=(4.1 * len(models), 4.2), sharex=True, sharey=True)
-    axes = np.atleast_1d(axes)
+    packs = [p for p in ("zip", "img") if any(s["packaging"] == p for s in summ)]
+    fig, axes = plt.subplots(len(packs), len(models), figsize=(4.1 * len(models), 3.7 * len(packs) + 0.5),
+                             sharex=True, sharey=True, squeeze=False)
     ymax = max(cost_per_1000(stats[c], 0.01) for c in stats) * 1.12
     xmax = max(max(stats[c]["p50"] for c in stats) * 1.08, 2300)
-    for ax, m in zip(axes, models):
-        cfgs = by_model[m]
-        ax.grid(True, color=grid, linewidth=0.6)
-        ax.set_axisbelow(True)
-        for side in ("top", "right"):
-            ax.spines[side].set_visible(False)
-        ax.axvline(2000, color=ink2, linewidth=1, linestyle=(0, (4, 3)))
-        ax.text(2010, ymax * 0.985, "T = 2,000 ms", color=ink2, fontsize=7.5, va="top", ha="left")
-        fr = sorted(front[m], key=lambda c: stats[c]["p50"])
-        ax.plot([stats[c]["p50"] for c in fr], [cost_per_1000(stats[c], 0.01) for c in fr],
-                color=ink2, linewidth=1.2, zorder=2)
-        for c in cfgs:
-            s, a = s_by[c], s_by[c]["architecture"]
-            x, y = stats[c]["p50"], cost_per_1000(stats[c], 0.01)
-            ax.errorbar(x, y, xerr=[[x - s["cold_p50_ci95_lo"]], [s["cold_p50_ci95_hi"] - x]],
-                        fmt="none", ecolor=color[a], elinewidth=1, capsize=0, zorder=3)
-            ax.scatter(x, y, s=46, marker=marker[a], color=color[a], edgecolors="white",
-                       linewidths=1.5, zorder=4)
-        sel = selected[m]
-        if sel:
-            xs, ys = stats[sel]["p50"], cost_per_1000(stats[sel], 0.01)
-            ax.scatter(xs, ys, s=190, facecolors="none", edgecolors=ink, linewidths=1.3, zorder=5)
-            ax.annotate(f"cheapest meeting T\nselected in {stab[m][sel] * 100:.0f} % of resamples",
-                        (xs, ys), xytext=(0, -16), textcoords="offset points", ha="center", va="top",
-                        fontsize=7.5, color=ink)
-        ax.set_title(MODEL_NAMES.get(m, m), fontsize=10, color=ink, loc="left")
-        ax.set_xlabel("Median cold start, Init + Duration (ms)")
-    axes[0].set_xlim(0, xmax)
-    axes[0].set_ylim(0, ymax)
-    axes[0].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.4f}"))
-    axes[0].set_ylabel("Cost per 1,000 requests at c = 1 % (USD)")
+    panels = []
+    for r, pk in enumerate(packs):
+        for col, m in enumerate(models):
+            ax = axes[r][col]
+            cfgs = [c for c in by_model[m] if s_by[c]["packaging"] == pk]
+            panels.append((ax, cfgs))
+            ax.grid(True, color=grid, linewidth=0.6)
+            ax.set_axisbelow(True)
+            for side in ("top", "right"):
+                ax.spines[side].set_visible(False)
+            ax.axvline(2000, color=ink2, linewidth=1, linestyle=(0, (4, 3)))
+            ax.text(2010, ymax * 0.985, "T = 2,000 ms", color=ink2, fontsize=7.5, va="top", ha="left")
+            fr = sorted([c for c in front[m] if c in cfgs], key=lambda c: stats[c]["p50"])
+            if fr:
+                ax.plot([stats[c]["p50"] for c in fr], [cost_per_1000(stats[c], 0.01) for c in fr],
+                        color=ink2, linewidth=1.2, zorder=2)
+            for c in cfgs:
+                s, a = s_by[c], s_by[c]["architecture"]
+                x, y = stats[c]["p50"], cost_per_1000(stats[c], 0.01)
+                ax.errorbar(x, y, xerr=[[x - s["cold_p50_ci95_lo"]], [s["cold_p50_ci95_hi"] - x]],
+                            fmt="none", ecolor=color[a], elinewidth=1, capsize=0, zorder=3)
+                ax.scatter(x, y, s=46, marker=marker[a], color=color[a], edgecolors="white",
+                           linewidths=1.5, zorder=4)
+            sel = selected[m]
+            if sel in cfgs:
+                xs, ys = stats[sel]["p50"], cost_per_1000(stats[sel], 0.01)
+                ax.scatter(xs, ys, s=190, facecolors="none", edgecolors=ink, linewidths=1.3, zorder=5)
+                ax.annotate(f"cheapest meeting T\nselected in {stab[m][sel] * 100:.0f} % of resamples",
+                            (xs, ys), xytext=(0, -16), textcoords="offset points", ha="center", va="top",
+                            fontsize=7.5, color=ink)
+            ax.set_title(f"{MODEL_NAMES.get(m, m)} · {'container image' if pk == 'img' else 'zip'}",
+                         fontsize=9.5, color=ink, loc="left")
+            if r == len(packs) - 1:
+                ax.set_xlabel("Median cold start, Init + Duration (ms)")
+        axes[r][0].set_ylabel("Cost per 1,000 requests\nat c = 1 % (USD)")
+    axes[0][0].set_xlim(0, xmax)
+    axes[0][0].set_ylim(0, ymax)
+    axes[0][0].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.4f}"))
     handles = [Line2D([], [], marker="o", color=color["arm64"], linestyle="", markersize=7,
                       markeredgecolor="white", label="arm64 (Graviton2)"),
                Line2D([], [], marker="s", color=color["x86_64"], linestyle="", markersize=7,
                       markeredgecolor="white", label="x86_64"),
-               Line2D([], [], color=ink2, linewidth=1.2, label="Pareto front"),
+               Line2D([], [], color=ink2, linewidth=1.2, label="Pareto front (per model, both packagings)"),
                Line2D([], [], color=ink2, linewidth=1, linestyle=(0, (4, 3)), label="Target T (cold p50)"),
                Line2D([], [], marker="o", markerfacecolor="none", markeredgecolor=ink, linestyle="",
                       markersize=10, label="Cheapest meeting T")]
-    fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=8,
-               bbox_to_anchor=(0.5, -0.01))
-    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.legend(handles=handles, loc="lower center", ncol=len(handles), frameon=False, fontsize=8,
+               bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout(rect=(0, 0.045, 1, 1))
     fig.canvas.draw()
 
     # Memory labels in one column per architecture: arm64 left of its leftmost point, x86_64
     # right of its rightmost point; labels closer than 11 px are pushed apart; thin leaders.
     min_gap_px, pt_per_px = 11, 72 / fig.dpi
-    for ax, m in zip(axes, models):
+    for ax, cfgs in panels:
         for arch, side, ha in (("arm64", -1, "right"), ("x86_64", 1, "left")):
             pts = []
-            for c in by_model[m]:
+            for c in cfgs:
                 if s_by[c]["architecture"] != arch:
                     continue
                 xy = (stats[c]["p50"], cost_per_1000(stats[c], 0.01))
@@ -234,7 +247,7 @@ def main():
     t1 = ["| Model | Arch. | Pack. | Mem. (MB) | n cold / warm | Cold p50 [95 % CI] | Cold p95 | Warm p50 | Warm p95 | Warm p99 |",
           "|---|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     for s in summ:
-        t1.append(f"| {s['model'].upper()} | {s['architecture']} | {s['packaging']} | {int(s['memory_mb']):,} | "
+        t1.append(f"| {s['model'].upper()} | {s['architecture']} | {PACK_NAME[s['packaging']]} | {int(s['memory_mb']):,} | "
                   f"{int(s['n_cold'])} / {int(s['n_warm'])} | {fnum(s['cold_p50_ms'])} "
                   f"[{fnum(s['cold_p50_ci95_lo'])}; {fnum(s['cold_p50_ci95_hi'])}] | {fnum(s['cold_p95_ms'])} | "
                   f"{fnum(s['warm_p50_ms'])} | {fnum(s['warm_p95_ms'])} | {fnum(s['warm_p99_ms'])} |")
@@ -248,7 +261,7 @@ def main():
         c, m = s["config_id"], s["model"]
         sh = stab_all[(m, primary)][c]
         is_sel = selected[(m, primary)] == c
-        t2.append(f"| {m.upper()} | {s['architecture']} | {s['packaging']} | {int(s['memory_mb']):,} | "
+        t2.append(f"| {m.upper()} | {s['architecture']} | {PACK_NAME[s['packaging']]} | {int(s['memory_mb']):,} | "
                   f"{cost_per_1000(stats[c], 0.01):.6f} | {cost_per_1000(stats[c], 0.10):.6f} | "
                   f"{'yes' if s['meets_T'] else 'no'} | {'yes' if stats[c]['p95'] <= 2000 else 'no'} | "
                   f"{'yes' if c in front[m] else '–'} | {sh * 100:.1f} %{' ← selected' if is_sel else ''} |")
@@ -274,7 +287,7 @@ def main():
                 w.writerow([v, m, c, round(sh, 4), selected[(m, v)] == c])
 
     # Decision rule per model
-    lines = ["# Decision rule per model (zip half)", "",
+    lines = ["# Decision rule per model", "",
              "Cheapest configuration meeting T (cold p50 ≤ 2,000 ms, warm p95 ≤ 200 ms) at c = 1 %; "
              f"selection stability from {N_BOOT:,} bootstrap resamples (seed {SEED}).", ""]
     for m in sorted(by_model):
